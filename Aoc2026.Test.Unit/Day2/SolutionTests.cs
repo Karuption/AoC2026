@@ -40,10 +40,13 @@ public class SolutionTests
 	} 
 	
 	[Test]
-	[Arguments(193050)]
-	public async Task SecondSolutionExample(int expected)
+	[Arguments("rybryb", 32)]
+	[Arguments("vrvbvg", 33)]
+	[Arguments("groovyyoyo", 55)]
+	[Arguments("roygbvroygbvroygbv", 103)]
+	public async Task SecondSolutionExample(string input, int expected)
 	{
-		var sut = Aoc2026.Day2.Solution.SecondStar(_given);
+		var sut = Aoc2026.Day2.Solution.SecondStar(input.ToCharArray());
 		
 		await Assert.That(sut).IsEqualTo(expected);
 	}
@@ -52,6 +55,6 @@ public class SolutionTests
 	public async Task SecondStarSolution()
 	{
 		var sut = Aoc2026.Day2.Solution.SecondStar(Aoc2026.Day2.Solution.InputData);
-		await Assert.That(sut).IsEqualTo(284762202);
+		await Assert.That(sut).IsEqualTo(5695);
 	} 
 }

@@ -43,5 +43,23 @@ public static class Solution
 	}
 
 	public static int SecondStar(char[] inputs)
-		=> throw new Exception();
+	{
+		int[] valCount = new int[6];
+		foreach (var input in inputs)
+			valCount[(int) Enum.Parse<Position>([input])]++;
+
+		var dist = 0;
+		var current = 0;
+		foreach (var index in (int[])[0, 5, 4, 3, 2, 1])
+		{
+			while (valCount[index] > 0)
+			{
+				dist+= CalculateDistance(current, index);
+				current = index;
+				valCount[index]--;
+			}
+		}
+
+		return dist;
+	}
 }
