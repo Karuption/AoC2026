@@ -7,12 +7,12 @@ public class SolutionTests
 	private char[] _given = "roygbvroygbvroygbvroygbvroygbvroygbvroygbvroygbv".ToCharArray();
 	
 	[Test]
-	[Arguments(Position.r, Position.o, 1)]
-	[Arguments(Position.o, Position.b, 3)]
-	[Arguments(Position.b, Position.b, 6)]
-	[Arguments(Position.b, Position.v, 1)]
-	[Arguments(Position.v, Position.b, 5)]
-	public async Task FirstStarCalculateDistance(int old, int @new, int expected)
+	[Arguments('r', 'o', 1)]
+	[Arguments('o', 'b', 3)]
+	[Arguments('b', 'b', 6)]
+	[Arguments('b', 'v', 1)]
+	[Arguments('v', 'b', 5)]
+	public async Task FirstStarCalculateDistance(char old, char @new, int expected)
 		=> await Assert.That(Solution.CalculateDistance(old, @new)).IsEqualTo(expected);
 	
 	
@@ -36,6 +36,12 @@ public class SolutionTests
 	public async Task FirstStarSolution()
 	{
 		var sut = Aoc2026.Day2.Solution.FirstStar(Aoc2026.Day2.Solution.InputData);
+		await Assert.That(sut).IsEqualTo(3582);
+	} 
+	[Test]
+	public async Task FirstStarSolutionFunctional()
+	{
+		var sut = Aoc2026.Day2.Solution.FirstStarFunc(Aoc2026.Day2.Solution.InputData);
 		await Assert.That(sut).IsEqualTo(3582);
 	} 
 	
