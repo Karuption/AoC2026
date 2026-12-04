@@ -65,4 +65,10 @@ public class SolutionTests
 		var sut = Aoc2026.Day1.Solution.SecondStar(Aoc2026.Day1.Solution.InputData);
 		await Assert.That(sut).IsEqualTo(284762202);
 	} 
+	[Test]
+	public async Task SecondStarSolutionFunctional()
+	{
+		var sut = Aoc2026.Day1.Solution.SecondStarFunc(Aoc2026.Day1.Solution.InputData);
+		await Assert.That(sut).IsEqualTo(284762202);
+	} 
 }
