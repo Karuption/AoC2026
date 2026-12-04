@@ -13,18 +13,37 @@ public static class Solution
 
 	public static int FirstStar(int[] inputs)
 		=> PreProcessInput(inputs)
-			   .OrderByDescending(x => x.Value)
-			   .Take(3)
-			   .Select(pair => pair.Key)
-			   .Aggregate(1, (a, b) => a * b);
-	
+		   .OrderByDescending(x => x.Value)
+		   .Take(3)
+		   .Select(pair => pair.Key)
+		   .Aggregate(1, (a, b) => a * b);
+
+	public static int FirstStarFunc(int[] inputs)
+		=> inputs.GroupBy(
+					 x => x,
+					 (k, val) => (key: k, count: val.Count())
+				 )
+				 .OrderByDescending(x => x.count)
+				 .Take(3)
+				 .Select(pair => pair.key)
+				 .Aggregate(1, (a, b) => a * b);
+
 	public static int SecondStar(int[] inputs)
 		=> PreProcessInput(inputs)
-			   .OrderBy(x => x.Value)
-			   .Take(3)
-			   .Select(pair => pair.Key)
-			   .Aggregate(1, (a, b) => a * b);
+		   .OrderBy(x => x.Value)
+		   .Take(3)
+		   .Select(pair => pair.Key)
+		   .Aggregate(1, (a, b) => a * b);
 
+	public static int SecondStarFunc(int[] inputs)
+		=> inputs.GroupBy(
+					 x => x,
+					 (k, val) => (key: k, count: val.Count())
+				 )
+				 .OrderBy(x => x.count)
+				 .Take(3)
+				 .Select(pair => pair.key)
+				 .Aggregate(1, (a, b) => a * b);
 
 	private static Dictionary<int, int> PreProcessInput(int[] inputs)
 	{

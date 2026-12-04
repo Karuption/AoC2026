@@ -44,6 +44,13 @@ public class SolutionTests
 	} 
 	
 	[Test]
+	public async Task FirstStarSolutionFunctional()
+	{
+		var sut = Aoc2026.Day1.Solution.FirstStarFunc(Aoc2026.Day1.Solution.InputData);
+		await Assert.That(sut).IsEqualTo(36376469);
+	} 
+	
+	[Test]
 	[Arguments(193050)]
 	public async Task SecondSolutionExample(int expected)
 	{
